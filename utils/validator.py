@@ -30,3 +30,24 @@ def validasi_jumlah(jumlah):
         raise ValueError("Jumlah harus lebih dari nol.")
 
     return jumlah
+
+def validasi_kode_alat(kode):
+    pola = r"^ALT-\d{4}$"
+
+    if not re.fullmatch(pola, kode):
+        raise ValueError(
+            "Kode alat harus berformat ALT-0001"
+        )
+
+    return kode
+
+
+def validasi_nim(nim):
+    pola = r"^\d{8,16}$"
+
+    if not re.fullmatch(pola, nim):
+        raise ValueError(
+            "NIM harus terdiri dari 8-16 digit"
+        )
+
+    return nim
